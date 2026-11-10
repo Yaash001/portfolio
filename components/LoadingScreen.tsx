@@ -6,9 +6,6 @@ import styles from "./LoadingScreen.module.scss";
 
 const bootMessages: string[] = [
   "ESTABLISHING SECURE CONNECTION...",
-  "S.H.I.E.L.D. NETWORK DETECTED",
-  "STARK INDUSTRIES PROTOCOL: VERIFIED",
-  "J.A.R.V.I.S. INTERFACE: INITIALIZED",
   "IDENTITY CONFIRMED",
   "ACCESS GRANTED.",
 ];
@@ -46,7 +43,7 @@ export default function LoadingScreen({
           typed += character;
           setCurrentLine(typed);
 
-          await wait(30);
+          await wait(18);
         }
 
         if (cancelled) return;
@@ -54,12 +51,12 @@ export default function LoadingScreen({
         setLines((previous) => [...previous, message]);
         setCurrentLine("");
 
-        await wait(200);
+        await wait(150);
       }
 
       if (cancelled) return;
 
-      await wait(200);
+      await wait(150);
 
       // CIRCULAR YASH OS LOADER
       setStage("loader");
@@ -69,7 +66,7 @@ export default function LoadingScreen({
 
         setProgress(value);
 
-        await wait(30);
+        await wait(10);
       }
 
       if (cancelled) return;
